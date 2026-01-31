@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Personal Resume Website</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: #333;
+            line-height: 1.6;
+            background: linear-gradient(-45deg, #1e3c72, #2a5298, #6a85b6, #bac8e0);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* FLOATING SHAPES */
+        .background-shapes span {
+            position: fixed;
+            bottom: -150px;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.15);
+            animation: floatUp 20s linear infinite;
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .background-shapes span:nth-child(1) { left: 10%; width: 60px; height: 60px; animation-duration: 25s; }
+        .background-shapes span:nth-child(2) { left: 30%; animation-duration: 18s; }
+        .background-shapes span:nth-child(3) { left: 50%; width: 80px; height: 80px; animation-duration: 30s; }
+        .background-shapes span:nth-child(4) { left: 70%; animation-duration: 22s; }
+        .background-shapes span:nth-child(5) { left: 90%; width: 50px; height: 50px; animation-duration: 26s; }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.3; }
+            100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* HERO */
+        .hero {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 80px 20px;
+            color: white;
+        }
+
+        .hero img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 4px solid white;
+            object-fit: cover;
+            margin-bottom: 20px;
+            background: white;
+        }
+
+        .hero h1 {
+            font-size: 34px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        /* NAV */
+        nav {
+            background: rgba(255,255,255,0.9);
+            position: sticky;
+            top: 0;
+            z-index: 2;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            padding: 15px;
+        }
+
+        nav ul li {
+            margin: 0 20px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #1e3c72;
+            font-weight: bold;
+        }
+
+        nav ul li a:hover {
+            color: #2a5298;
+        }
+
+        /* CONTENT */
+        .container {
+            width: 80%;
+            margin: auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* SECTION CONTROL */
+        section {
+            display: none;
+            background: rgba(255,255,255,0.95);
+            padding: 30px;
+            margin: 40px 0;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            animation: fadeIn 0.6s ease;
+        }
+
+        section:target {
+            display: block;
+        }
+
+        #about {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        section h2 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+        }
+
+        /* SKILLS */
+        .skills {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        .skill-box {
+            background: #eef3fa;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        /* GALLERY */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .gallery img {
+            width: 100%;
+            border-radius: 8px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: white;
+            position: relative;
+            z-index: 1;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="background-shapes">
+        <span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="hero">
+        <img src="Image/gmbar 1.jpeg" alt= "profile picture" height="500px" width="500px">
+        <h1>MUHAMMAD ARIF BIN ZOLL</h1>
+        <p>Diploma in Information Management | UiTM Machang</p>
+    </div>
+
+    <nav>
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+
+        <section id="about">
+            <h2>About Me</h2>
+            <p>
+                I am a 20-year-old diploma student who values discipline, simplicity, and self-growth. 
+                I prefer a calm lifestyle and meaningful interactions, and I often take time alone to 
+                reflect and manage stress. I stay active through sports to maintain both physical and 
+                mental balance, and I have a strong interest in history especially Islamic history as 
+                well as global affairs and geopolitics. Although I am currently studying Information 
+                Management, I am still exploring my future direction while holding firm values of 
+                respect, humility, and continuous self-improvement.
+            </p>
+        </section>
+
+        <section id="skills">
+            <h2>Skills</h2>
+            <div class="skills">
+                <div class="skill-box">Independent & Disciplined</div>
+                <div class="skill-box">Willing to Improve Oneself</div>
+                <div class="skill-box">Calm Communicator</div>
+                <div class="skill-box">Values Adab & Good Character</div>
+                <div class="skill-box">Interest in Islamic History & Geopolitics</div>
+                <div class="skill-box">Willing to Learn</div>
+            </div>
+        </section>
+
+        <section id="education">
+            <h2>Education</h2>
+            <p>
+                Preschool Education (Age 6) – SK Seri Iman.<br><br>
+                Primary Education (Ages 7–12) – SK Seri Iman.<br><br>
+                Secondary Education (Ages 13–17) – SMK Sultan Ismail II, completed SPM.<br><br>
+                Tertiary Education (Age 18 – Present) – Diploma in Information Management,
+                Universiti Teknologi MARA (UiTM) Machang.
+            </p>
+        </section>
+
+        <section id="experience">
+            <h2>Experience</h2>
+            <p>
+                <strong>Industrial Training (Internship)</strong><br>
+                District Islamic Religious Office, Kemaman<br><br>
+
+                Assisted in daily administrative tasks such as document filing, data entry,
+                and record management. Supported office staff in handling correspondence
+                and official records. Gained exposure to basic office procedures, workplace
+                discipline, and professional ethics while maintaining proper adab.
+            </p>
+        </section>
+
+        <section id="gallery">
+            <h2>Gallery</h2>
+            <div class="gallery">
+                <img src="" alt="Image 1">
+                <img src="" alt="Image 2">
+                <img src="" alt="Image 3">
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2>Contact</h2>
+            <p>Email: arifzoll161@gmail.com</p>
+            <p>Phone: 011-5961-6734</p>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Muhammad Arif. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
